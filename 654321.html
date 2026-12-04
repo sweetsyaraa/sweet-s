@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منيو سويتس يارا الرقمي (Sweet's Yara) - أشهى أنواع الكوكيز الطازج، كيكة الكوكيز، السينابون، التيراميسو، والتشيز كيك المحضر بكل حب وإتقان.">
+    <title>سويتس يارا | Sweet's Yara - منيو الحلويات</title>
+
+    <!-- خطوط جوجل العربية الفاخرة والخطوط الإنجليزية المزخرفة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            cream: '#F7F3E8',
+                            creamDark: '#EFE9D8',
+                            surface: '#FFFDF9',
+                            rose: '#DFA4A6',
+                            roseDark: '#C88588',
+                            roseLight: '#F4DFDF',
+                            sage: '#7D8458',
+                            sageLight: '#E8EBD9',
+                            espresso: '#4A3525',
+                            espressoLight: '#6E533E',
+                            gold: '#B69156'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        display: ['Cairo', 'Tajawal', 'sans-serif'],
+                        serifBrand: ['Playfair Display', 'Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* متغيرات الهوية البصرية المستخلصة من شعار ومنيو Sweet's Yara */
+        :root {
+            --bg-cream: #F7F3E8;
+            --bg-cream-alt: #EFE9D8;
+            --card-surface: #FFFDF9;
+            --accent-rose: #DFA4A6;
+            --accent-rose-deep: #C47D80;
+            --accent-rose-soft: #F6E5E5;
+            --accent-sage: #7D8458;
+            --accent-sage-soft: #E9ECDC;
+            --text-espresso: #4A3525;
+            --text-espresso-muted: #755C48;
+            --border-vintage: rgba(125, 132, 88, 0.25);
+            --shadow-soft: 0 12px 32px -8px rgba(74, 53, 37, 0.08);
+            --shadow-hover: 0 20px 40px -10px rgba(74, 53, 37, 0.14);
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-espresso);
+            font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(rgba(125, 132, 88, 0.09) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        h1, h2, h3, h4, .font-cairo {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-rose);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-rose-deep);
+        }
+
+        /* إخفاء شريط التمرير الأفقي للتصنيفات مع إبقاء التمرير سلساً */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* حركات ديكورية لطيفة */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(8px) rotate(-3deg); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .animate-float-reverse {
+            animation: floatReverse 7s ease-in-out infinite;
+        }
+
+        /* تأثير ظهور العناصر عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* حركة دخول البطاقات المتتابعة */
+        @keyframes cardFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .card-animate {
+            animation: cardFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* إطار البطاقة الكلاسيكي الفاخر */
+        .vintage-card {
+            background: var(--card-surface);
+            border: 1px solid var(--border-vintage);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .vintage-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-rose);
+        }
+
+        /* زينة الفاصل النباتي */
+        .botanical-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .botanical-divider::before,
+        .botanical-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            max-width: 120px;
+            background: linear-gradient(90deg, transparent, var(--accent-sage), transparent);
+        }
+
+        /* شاشة التحميل الخفيفة */
+        #pageLoader {
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        #pageLoader.hidden-loader {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* حركة درج السلة (RTL Slide-over Drawer) */
+        #cartBackdrop {
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+        #cartBackdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        #cartDrawer {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #cartDrawer.open {
+            transform: translateX(0);
+        }
+
+        /* نبضة العداد والسعر */
+        @keyframes popScale {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.28); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popScale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* عنصر الطيران للسلة */
+        .fly-item {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 9999px;
+            object-fit: cover;
+            border: 2px solid #DFA4A6;
+            box-shadow: 0 10px 25px rgba(74, 53, 37, 0.25);
+            transition: all 0.7s cubic-bezier(0.2, 0.85, 0.3, 1);
+        }
+
+        /* إشعار التأكيد العائم */
+        #cartToast {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+        #cartToast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        /* احترام تفضيلات تقليل الحركة */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-rose selection:text-brand-espresso">
+
+    <!-- شاشة ترحيب وتحميل خفيفة -->
+    <div id="pageLoader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand-cream">
+        <div class="w-28 h-28 rounded-full bg-brand-cream border-2 border-brand-rose flex items-center justify-center shadow-lg overflow-hidden animate-pulse">
+            <img src="images/IMG-20261203-WA0074.jpg" alt="شعار سويتس يارا" class="w-full h-full object-cover" onerror="handleLogoFallback(this)">
+        </div>
+        <p class="mt-4 font-cairo font-bold text-lg text-brand-espresso">سويتس يارا • Sweet's Yara</p>
+        <p class="text-sm text-brand-espressoLight mt-1">نُحضّر لكم أطيب ضيافة...</p>
+    </div>
+
+    <!-- الشريط العلوي (Header) -->
+    <header id="mainHeader" class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-sage/20 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- الشعار واسم المتجر -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- شعار Sweet's Yara الرسمي -->
+                    <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-brand-cream border-2 border-brand-sage/40 shadow-sm flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
+                        <img src="images/IMG-20261203-WA0074.jpg" alt="شعار سويتس يارا الرسمي" class="w-full h-full object-cover" onerror="handleLogoFallback(this)">
+                    </div>
+                    <div>
+                        <span class="block font-cairo font-extrabold text-xl sm:text-2xl text-brand-espresso leading-tight">سويتس يارا</span>
+                        <span class="block font-serifBrand italic text-xs sm:text-sm text-brand-roseDark tracking-wide">Sweet's Yara</span>
+                    </div>
+                </a>
+
+                <!-- قائمة التنقل لسطح المكتب -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="التنقل الرئيسي">
+                    <a href="#home" class="nav-link px-4 py-2 rounded-full text-base font-semibold text-brand-espresso hover:bg-brand-roseLight/60 hover:text-brand-espresso transition-colors">الرئيسية</a>
+                    <a href="#menu" class="nav-link px-4 py-2 rounded-full text-base font-semibold text-brand-espresso hover:bg-brand-roseLight/60 hover:text-brand-espresso transition-colors">المنيو</a>
+                    <a href="#bestsellers" class="nav-link px-4 py-2 rounded-full text-base font-semibold text-brand-espresso hover:bg-brand-roseLight/60 hover:text-brand-espresso transition-colors">الأكثر طلباً</a>
+                    <a href="#offers" class="nav-link px-4 py-2 rounded-full text-base font-semibold text-brand-espresso hover:bg-brand-roseLight/60 hover:text-brand-espresso transition-colors">العروض</a>
+                    <a href="#contact" class="nav-link px-4 py-2 rounded-full text-base font-semibold text-brand-espresso hover:bg-brand-roseLight/60 hover:text-brand-espresso transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار الإجراءات: أيقونة السلة + زر المنيو السريع + قائمة الجوال -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- زر فتح السلة في الهيدر -->
+                    <button type="button" onclick="openCartDrawer()" id="headerCartBtn" aria-label="سلة الطلبات" class="relative p-2.5 rounded-full bg-brand-surface border border-brand-rose/50 text-brand-espresso hover:bg-brand-roseLight/60 transition-all shadow-sm active:scale-95">
+                        <svg class="w-6 h-6 text-brand-espresso" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span id="headerCartBadge" class="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-brand-roseDark text-white text-xs font-cairo font-bold flex items-center justify-center shadow-sm">0</span>
+                    </button>
+
+                    <a href="#menu" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-espresso text-brand-cream font-cairo font-bold text-sm shadow-sm hover:bg-brand-espressoLight transition-all duration-300 active:scale-95">
+                        <span>تصفح المنيو</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+
+                    <!-- زر فتح قائمة الجوال -->
+                    <button id="mobileMenuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" class="md:hidden p-2.5 rounded-2xl bg-brand-surface border border-brand-sage/30 text-brand-espresso hover:bg-brand-roseLight/50 transition-colors">
+                        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة التنقل للهواتف المحمولة -->
+        <div id="mobileMenu" class="hidden md:hidden bg-brand-surface border-b border-brand-sage/25 px-4 pt-2 pb-5 shadow-lg">
+            <nav class="flex flex-col space-y-2" aria-label="قائمة الجوال">
+                <a href="#home" class="mobile-nav-link px-4 py-3 rounded-xl font-cairo font-bold text-brand-espresso hover:bg-brand-roseLight/60 transition-colors">الرئيسية</a>
+                <a href="#menu" class="mobile-nav-link px-4 py-3 rounded-xl font-cairo font-bold text-brand-espresso hover:bg-brand-roseLight/60 transition-colors">المنيو</a>
+                <a href="#bestsellers" class="mobile-nav-link px-4 py-3 rounded-xl font-cairo font-bold text-brand-espresso hover:bg-brand-roseLight/60 transition-colors">الأكثر طلباً</a>
+                <a href="#offers" class="mobile-nav-link px-4 py-3 rounded-xl font-cairo font-bold text-brand-espresso hover:bg-brand-roseLight/60 transition-colors">العروض</a>
+                <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl font-cairo font-bold text-brand-espresso hover:bg-brand-roseLight/60 transition-colors">تواصل معنا</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- القسم الافتتاحي (Hero Section) -->
+    <section id="home" class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24">
+        <!-- عناصر نباتية ديكورية عائمة مستوحاة من إطار المنيو -->
+        <div class="pointer-events-none absolute top-10 right-4 sm:right-12 opacity-35 animate-float-slow">
+            <svg class="w-24 h-24 sm:w-32 sm:h-32" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="10" fill="#B69156"/>
+                <path d="M50 15 C58 30, 58 38, 50 40 C42 38, 42 30, 50 15 Z" fill="#DFA4A6" stroke="#7D8458" stroke-width="1.5"/>
+                <path d="M50 85 C58 70, 58 62, 50 60 C42 62, 42 70, 50 85 Z" fill="#DFA4A6" stroke="#7D8458" stroke-width="1.5"/>
+                <path d="M15 50 C30 42, 38 42, 40 50 C38 58, 30 58, 15 50 Z" fill="#DFA4A6" stroke="#7D8458" stroke-width="1.5"/>
+                <path d="M85 50 C70 42, 62 42, 60 50 C62 58, 70 58, 85 50 Z" fill="#DFA4A6" stroke="#7D8458" stroke-width="1.5"/>
+                <ellipse cx="28" cy="28" rx="6" ry="12" transform="rotate(-45 28 28)" fill="#7D8458" opacity="0.5"/>
+                <ellipse cx="72" cy="72" rx="6" ry="12" transform="rotate(-45 72 72)" fill="#7D8458" opacity="0.5"/>
+            </svg>
+        </div>
+
+        <div class="pointer-events-none absolute bottom-8 left-4 sm:left-14 opacity-30 animate-float-reverse">
+            <svg class="w-28 h-28 sm:w-36 sm:h-36" viewBox="0 0 120 120" fill="none">
+                <path d="M20 95 Q60 60 100 25" stroke="#7D8458" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="45" cy="72" rx="7" ry="14" transform="rotate(-30 45 72)" fill="#DFA4A6" stroke="#7D8458" stroke-width="1.2"/>
+                <ellipse cx="75" cy="48" rx="7" ry="14" transform="rotate(-30 75 48)" fill="#F4DFDF" stroke="#7D8458" stroke-width="1.2"/>
+                <circle cx="95" cy="30" r="9" fill="#DFA4A6" stroke="#7D8458" stroke-width="1.5"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- النص الترحيبي والعنوان الرئيسي -->
+                <div class="lg:col-span-6 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-roseLight/80 border border-brand-rose text-brand-espresso text-sm font-semibold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-brand-roseDark animate-ping"></span>
+                        <span>مخبوزة طازجة يومياً بكل حب وإتقان</span>
+                    </div>
+
+                    <h1 class="font-cairo font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-brand-espresso leading-[1.22]">
+                        لأنكم بتستاهلوا أطيب ضيافة..
+                        <span class="block text-brand-roseDark mt-2">حلّوا لحظاتكم مع سويتس يارا</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brand-espressoLight max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        اكتشفوا تشكيلتنا الفاخرة من الكوكيز المحشي الذائب، كيكة الكوكيز الغنية، السينابون الدافئ، التيراميسو، والتشيز كيك المحضّرة بأجود المكونات وبأسعار لطيفة تناسب جميع مناسباتكم.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-brand-espresso text-brand-cream font-cairo font-bold text-lg shadow-lg hover:bg-brand-espressoLight hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95">
+                            <span>تصفح المنيو</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                            </svg>
+                        </a>
+                        <a href="#offers" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-brand-surface border-2 border-brand-rose text-brand-espresso font-cairo font-bold text-base hover:bg-brand-roseLight/60 transition-all duration-300">
+                            <span>عروض الضيافة</span>
+                        </a>
+                    </div>
+
+                    <!-- شارات الثقة السريعة -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-md mx-auto lg:mx-0 border-t border-brand-sage/20">
+                        <div class="text-center lg:text-right">
+                            <span class="block font-cairo font-extrabold text-lg sm:text-xl text-brand-espresso">100%</span>
+                            <span class="text-xs sm:text-sm text-brand-espressoLight">تحضير طازج</span>
+                        </div>
+                        <div class="text-center lg:text-right">
+                            <span class="block font-cairo font-extrabold text-lg sm:text-xl text-brand-roseDark">0.20 د.أ</span>
+                            <span class="text-xs sm:text-sm text-brand-espressoLight">أسعار تبدأ من</span>
+                        </div>
+                        <div class="text-center lg:text-right">
+                            <span class="block font-cairo font-extrabold text-lg sm:text-xl text-brand-sage">طلب سريع</span>
+                            <span class="text-xs sm:text-sm text-brand-espressoLight">عبر السلة وواتساب</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة العرض البصري الفاخرة في الهيرو -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-lg">
+                        <!-- إطار خلفي مائل بلون العلامة -->
+                        <div class="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-tr from-brand-rose/40 via-brand-sage/20 to-brand-roseLight/60 transform rotate-2"></div>
+
+                        <div class="relative rounded-[2rem] overflow-hidden bg-brand-surface border-2 border-brand-surface shadow-2xl">
+                            <img
+                                src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85"
+                                alt="تشكيلة حلويات وكوكيز سويتس يارا الطازجة"
+                                class="w-full h-[320px] sm:h-[420px] object-cover transition-transform duration-700 hover:scale-105"
+                                onerror="handleImageError(this, 'تشكيلة سويتس يارا')"
+                            >
+                            <!-- بطاقة عائمة فوق الصورة -->
+                            <div class="absolute bottom-4 right-4 left-4 sm:right-6 sm:left-6 bg-brand-cream/95 backdrop-blur-md p-4 rounded-2xl border border-brand-rose/40 shadow-lg flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-roseLight text-brand-espresso text-xs font-bold mb-1">نجم المنيو</span>
+                                    <h2 class="font-cairo font-bold text-base sm:text-lg text-brand-espresso">كوكيز محشي &amp; كيكة كوكيز</h2>
+                                    <p class="text-xs sm:text-sm text-brand-espressoLight">ميني وكبير وأحجام تناسب الجميع</p>
+                                </div>
+                                <a href="#menu" class="shrink-0 px-4 py-2.5 rounded-xl bg-brand-rose text-brand-espresso font-cairo font-bold text-sm hover:bg-brand-roseDark hover:text-white transition-colors">
+                                    اطلب الآن
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأكثر طلباً (Best Sellers) -->
+    <section id="bestsellers" class="py-14 sm:py-20 bg-brand-creamDark/60 border-y border-brand-sage/15 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1 rounded-full bg-brand-sageLight text-brand-sage font-cairo font-bold text-xs sm:text-sm mb-3">اختيارات زبائننا المفضلة</span>
+                <h2 class="font-cairo font-extrabold text-2xl sm:text-4xl text-brand-espresso">الأكثر طلباً في سويتس يارا</h2>
+                <div class="botanical-divider my-3">
+                    <svg class="w-6 h-6 text-brand-roseDark" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+                <p class="text-brand-espressoLight text-sm sm:text-base">أصنافنا الأعلى تقييماً والأكثر حجزاً للجلسات والهدايا</p>
+            </div>
+
+            <!-- شبكة الأكثر طلباً (تُملأ برمجياً من مصفوفة المنتجات) -->
+            <div id="bestSellersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- قسم المنيو الرئيسي والبحث والتصنيفات (Full Menu Section) -->
+    <section id="menu" class="py-16 sm:py-24 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- عنوان القسم -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1 rounded-full bg-brand-roseLight text-brand-espresso font-cairo font-bold text-xs sm:text-sm mb-3">قائمة الحلويات الكاملة</span>
+                <h2 class="font-cairo font-extrabold text-3xl sm:text-4xl text-brand-espresso">منيو سويتس يارا</h2>
+                <div class="botanical-divider my-3">
+                    <span class="font-serifBrand italic text-brand-sage text-lg">Menu</span>
+                </div>
+                <p class="text-brand-espressoLight text-sm sm:text-base">اختاروا صنفكم المفضل، أضيفوه إلى السلة، وأرسلوا طلبكم بالكامل برسالة واحدة</p>
+            </div>
+
+            <!-- شريط البحث الفوري -->
+            <div class="max-w-xl mx-auto mb-8">
+                <div class="relative">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="ابحث عن كوكيز، سينابون، تشيز كيك، تيراميسو، نوتيلا..."
+                        aria-label="البحث في قائمة الحلويات"
+                        class="w-full pr-12 pl-12 py-4 rounded-full bg-brand-surface border-2 border-brand-sage/30 text-brand-espresso placeholder-brand-espressoLight/60 font-medium text-sm sm:text-base shadow-sm focus:outline-none focus:border-brand-roseDark transition-colors"
+                    >
+                    <!-- أيقونة البحث -->
+                    <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-brand-sage">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <!-- زر مسح البحث -->
+                    <button
+                        type="button"
+                        id="clearSearchBtn"
+                        aria-label="مسح البحث"
+                        class="hidden absolute inset-y-0 left-3 my-auto w-8 h-8 rounded-full bg-brand-roseLight text-brand-espresso hover:bg-brand-rose flex items-center justify-center transition-colors"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- أزرار تصفية التصنيفات التفاعلية -->
+            <div class="mb-10">
+                <div id="categoryFilters" role="tablist" aria-label="تصنيفات الحلويات" class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar py-2 px-1">
+                    <!-- يتم توليد أزرار التصنيفات تلقائياً من مصفوفة CATEGORIES -->
+                </div>
+            </div>
+
+            <!-- عداد النتائج المعروضة -->
+            <div class="flex items-center justify-between mb-6 text-sm text-brand-espressoLight px-1">
+                <p id="resultsCounter">عرض جميع الأصناف</p>
+                <span class="text-xs bg-brand-surface px-3 py-1 rounded-full border border-brand-sage/20">الأسعار بالدينار الأردني (د.أ)</span>
+            </div>
+
+            <!-- شبكة بطاقات المنتجات -->
+            <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+                <!-- يتم توليد البطاقات برمجياً -->
+            </div>
+
+            <!-- رسالة ودية عند عدم وجود نتائج مطابقة للبحث -->
+            <div id="emptySearchState" class="hidden text-center py-16 px-4 bg-brand-surface rounded-3xl border border-brand-sage/20 max-w-lg mx-auto my-6 shadow-sm">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-brand-roseLight/70 flex items-center justify-center text-brand-roseDark">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-cairo font-bold text-xl text-brand-espresso mb-2">عذراً، لم نجد صنفاً يطابق بحثك</h3>
+                <p class="text-brand-espressoLight text-sm mb-6">جرّب البحث بكلمة أخرى مثل "كوكيز"، "سينابون"، أو استعرض جميع أصناف المنيو.</p>
+                <button type="button" onclick="resetFilters()" class="px-6 py-3 rounded-full bg-brand-espresso text-brand-cream font-cairo font-bold text-sm hover:bg-brand-espressoLight transition-colors">
+                    عرض جميع الأصناف
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- قسم العروض والباقات الخاصة (Special Offers) -->
+    <section id="offers" class="py-16 sm:py-24 bg-gradient-to-b from-brand-roseLight/40 via-brand-creamDark/70 to-brand-cream border-t border-brand-rose/25 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1 rounded-full bg-brand-rose text-brand-espresso font-cairo font-bold text-xs sm:text-sm mb-3">عروض سويت يارا لفترة محدودة</span>
+                <h2 class="font-cairo font-extrabold text-3xl sm:text-4xl text-brand-espresso">عروض وهدايا سويتس يارا</h2>
+                <div class="botanical-divider my-3">
+                    <svg class="w-6 h-6 text-brand-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                    </svg>
+                </div>
+                <p class="text-brand-espressoLight text-sm sm:text-base">باقاتنا الحصرية مع حبات هدية مجانية جاهزة لجمعاتكم ومناسباتكم</p>
+            </div>
+
+            <!-- شبكة بطاقات العروض (تُملأ برمجياً من مصفوفة SPECIAL_OFFERS) -->
+            <div id="offersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل والفوتر (Contact & Footer) -->
+    <footer id="contact" class="bg-brand-espresso text-brand-cream pt-16 pb-10 relative overflow-hidden">
+        <!-- زخرفة علوية ناعمة -->
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-brand-sage via-brand-rose to-brand-sage"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-brand-cream/15">
+
+                <!-- العمود الأول: نبذة عن المتجر -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-full bg-brand-cream flex items-center justify-center border-2 border-brand-rose overflow-hidden shrink-0">
+                            <img src="images/IMG-20261203-WA0074.jpg" alt="شعار سويتس يارا" class="w-full h-full object-cover" onerror="handleLogoFallback(this)">
+                        </div>
+                        <div>
+                            <h3 class="font-cairo font-extrabold text-xl text-brand-cream">سويتس يارا</h3>
+                            <span class="font-serifBrand italic text-sm text-brand-rose">Sweet's Yara</span>
+                        </div>
+                    </div>
+                    <p class="text-brand-cream/80 text-sm leading-relaxed">
+                        نُبدع في تحضير الكوكيز الطازج، كيكة الكوكيز، السينابون، والتيراميسو بأجود المكونات وبلمسة بيتية دافئة تليق بضيافتكم.
+                    </p>
+                </div>
+
+                <!-- العمود الثاني: روابط سريعة -->
+                <div>
+                    <h4 class="font-cairo font-bold text-lg text-brand-rose mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-brand-cream/85">
+                        <li><a href="#home" class="hover:text-brand-rose transition-colors">الرئيسية</a></li>
+                        <li><a href="#menu" class="hover:text-brand-rose transition-colors">قائمة الحلويات (المنيو)</a></li>
+                        <li><a href="#bestsellers" class="hover:text-brand-rose transition-colors">الأكثر طلباً</a></li>
+                        <li><a href="#offers" class="hover:text-brand-rose transition-colors">عروض سويت يارا</a></li>
+                    </ul>
+                </div>
+
+                <!-- العمود الثالث: أوقات العمل والموقع -->
+                <div>
+                    <h4 class="font-cairo font-bold text-lg text-brand-rose mb-4">أوقات العمل والموقع</h4>
+                    <ul class="space-y-3 text-sm text-brand-cream/85">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-brand-rose shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <div>
+                                <span class="block font-semibold text-brand-cream">يومياً (استقبال الطلبات):</span>
+                                <span>10:00 صباحاً – 11:00 مساءً</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-5 h-5 text-brand-rose shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <div>
+                                <span class="block font-semibold text-brand-cream">الموقع:</span>
+                                <span>الأردن - العقبة (توصيل واستلام حسب الطلب)</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- العمود الرابع: معلومات التواصل والطلب -->
+                <div>
+                    <h4 class="font-cairo font-bold text-lg text-brand-rose mb-4">للتواصل والطلب</h4>
+                    <p class="text-sm text-brand-cream/80 mb-4">نستقبل طلباتكم اللطيفة عبر السلة مباشرة على واتساب أو رسائل إنستغرام:</p>
+                    <div class="space-y-3">
+                        <a href="https://wa.me/962781061619" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-brand-cream/10 hover:bg-brand-rose hover:text-brand-espresso transition-all duration-300 border border-brand-cream/15">
+                            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span dir="ltr" class="font-bold text-sm">0781061619</span>
+                        </a>
+
+                        <a href="https://instagram.com/sweets_yara" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-brand-cream/10 hover:bg-brand-rose hover:text-brand-espresso transition-all duration-300 border border-brand-cream/15">
+                            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            <span dir="ltr" class="font-bold text-sm">@sweets_yara</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-brand-cream/70">
+                <p>© <span id="currentYear"></span> سويتس يارا (Sweet's Yara). جميع الحقوق محفوظة.</p>
+                <p>صُنع بكل حب ليليق بذوقكم الرفيع</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة تفاصيل المنتج المنبثقة (Product Details Modal) -->
+    <div id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <!-- خلفية معتمة -->
+        <div id="modalBackdrop" class="fixed inset-0 bg-brand-espresso/65 backdrop-blur-sm transition-opacity opacity-0"></div>
+
+        <!-- محتوى النافذة -->
+        <div id="modalDialog" class="relative w-full max-w-2xl bg-brand-surface rounded-[2rem] border-2 border-brand-rose/40 shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300 z-10 max-h-[90vh] flex flex-col">
+
+            <!-- زر الإغلاق -->
+            <button type="button" id="closeModalBtn" aria-label="إغلاق النافذة" class="absolute top-4 left-4 z-20 w-10 h-10 rounded-full bg-brand-cream/90 hover:bg-brand-rose text-brand-espresso flex items-center justify-center shadow-md transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="overflow-y-auto">
+                <!-- صورة المنتج -->
+                <div class="relative h-60 sm:h-72 bg-brand-creamDark">
+                    <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+                    <span id="modalBadge" class="hidden absolute top-4 right-4 px-3.5 py-1 rounded-full bg-brand-rose text-brand-espresso font-cairo font-bold text-xs shadow-md"></span>
+                </div>
+
+                <!-- تفاصيل المنتج -->
+                <div class="p-6 sm:p-8 space-y-5">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span id="modalCategory" class="text-xs font-bold text-brand-sage bg-brand-sageLight px-3 py-1 rounded-full"></span>
+                            <h3 id="modalTitle" class="font-cairo font-extrabold text-2xl sm:text-3xl text-brand-espresso mt-2"></h3>
+                        </div>
+                        <div class="text-left">
+                            <span class="block text-xs text-brand-espressoLight">السعر</span>
+                            <span id="modalPrice" class="font-cairo font-extrabold text-2xl sm:text-3xl text-brand-roseDark"></span>
+                        </div>
+                    </div>
+
+                    <p id="modalDescription" class="text-brand-espressoLight text-sm sm:text-base leading-relaxed"></p>
+
+                    <!-- خيارات الأحجام إن وجدت (مثل كيكة الكوكيز أو التيراميسو) -->
+                    <div id="modalVariantsContainer" class="hidden pt-2 border-t border-brand-sage/20">
+                        <label class="block font-cairo font-bold text-sm text-brand-espresso mb-2.5">اختر الحجم المطلوب:</label>
+                        <div id="modalVariantsList" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <!-- التحكم بالكمية داخل النافذة -->
+                    <div class="pt-2 border-t border-brand-sage/20 flex items-center justify-between">
+                        <span class="font-cairo font-bold text-sm text-brand-espresso">الكمية المطلوبة:</span>
+                        <div class="inline-flex items-center gap-3 bg-brand-cream px-3 py-1.5 rounded-full border border-brand-sage/30">
+                            <button type="button" id="modalQtyMinus" aria-label="إنقاص الكمية" class="w-8 h-8 rounded-full bg-brand-surface text-brand-espresso hover:bg-brand-roseLight font-bold text-lg flex items-center justify-center transition-colors">−</button>
+                            <span id="modalQtyValue" class="font-cairo font-extrabold text-base text-brand-espresso min-w-[24px] text-center">1</span>
+                            <button type="button" id="modalQtyPlus" aria-label="زيادة الكمية" class="w-8 h-8 rounded-full bg-brand-surface text-brand-espresso hover:bg-brand-roseLight font-bold text-lg flex items-center justify-center transition-colors">+</button>
+                        </div>
+                    </div>
+
+                    <!-- أزرار إضافة للسلة والإغلاق -->
+                    <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                        <button type="button" id="modalAddToCartBtn" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-brand-espresso hover:bg-brand-espressoLight text-brand-cream font-cairo font-bold text-base shadow-lg transition-all duration-300 active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                            <span>أضف إلى السلة</span>
+                        </button>
+                        <button type="button" onclick="closeProductModal()" class="px-6 py-4 rounded-2xl bg-brand-creamDark hover:bg-brand-roseLight text-brand-espresso font-cairo font-bold text-sm transition-colors">
+                            متابعة التصفح
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- درج سلة الطلبات التفاعلية (Shopping Cart Drawer - RTL) -->
+    <div id="cartBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-50 bg-brand-espresso/60 backdrop-blur-xs opacity-0 invisible"></div>
+
+    <aside id="cartDrawer" aria-label="سلة الطلبات" class="fixed top-0 left-0 bottom-0 z-50 w-full max-w-md bg-brand-cream border-r-2 border-brand-rose/40 shadow-2xl flex flex-col">
+        <!-- رأس السلة -->
+        <div class="px-5 py-4 bg-brand-surface border-b border-brand-sage/20 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-full bg-brand-roseLight text-brand-espresso flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-cairo font-extrabold text-lg text-brand-espresso">سلة طلباتك</h3>
+                    <span id="cartDrawerSubtitle" class="text-xs text-brand-espressoLight">0 أصناف مختارة</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" id="clearCartBtn" onclick="requestClearCart()" class="hidden px-3 py-1.5 rounded-full text-xs font-cairo font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors">
+                    تفريغ السلة
+                </button>
+                <button type="button" onclick="closeCartDrawer()" aria-label="إغلاق السلة" class="w-9 h-9 rounded-full bg-brand-cream hover:bg-brand-roseLight text-brand-espresso flex items-center justify-center transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط تأكيد تفريغ السلة (بديل أنيق لـ confirm) -->
+        <div id="clearCartConfirmBar" class="hidden px-5 py-3 bg-brand-roseLight/90 border-b border-brand-rose flex items-center justify-between gap-2 text-xs">
+            <span class="font-cairo font-bold text-brand-espresso">هل أنت متأكد من حذف جميع الأصناف؟</span>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="confirmClearCart()" class="px-3 py-1.5 rounded-lg bg-brand-espresso text-brand-cream font-bold">نعم، فرّغ</button>
+                <button type="button" onclick="cancelClearCart()" class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-espresso font-bold">إلغاء</button>
+            </div>
+        </div>
+
+        <!-- محتوى السلة (قائمة الأصناف أو حالة السلة الفارغة) -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- حالة السلة الفارغة -->
+            <div id="emptyCartView" class="h-full flex flex-col items-center justify-center text-center py-10 px-4">
+                <div class="w-28 h-28 rounded-full bg-brand-surface border-2 border-dashed border-brand-rose flex items-center justify-center mb-5 shadow-sm">
+                    <svg class="w-14 h-14 text-brand-roseDark" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5c.8 1 4.2 1 5 0"/>
+                    </svg>
+                </div>
+                <h4 class="font-cairo font-extrabold text-xl text-brand-espresso mb-2">سلة الطلبات فارغة</h4>
+                <p class="text-sm text-brand-espressoLight max-w-xs mb-6 leading-relaxed">
+                    لم تقم بإضافة أي حلويات بعد. تصفح قائمتنا الشهية واختر ما يطيب لك!
+                </p>
+                <button type="button" onclick="closeCartDrawer()" class="px-6 py-3 rounded-full bg-brand-espresso text-brand-cream font-cairo font-bold text-sm hover:bg-brand-espressoLight transition-colors shadow-md">
+                    متابعة التسوق
+                </button>
+            </div>
+
+            <!-- قائمة الأصناف المضافة للسلة -->
+            <div id="cartItemsList" class="space-y-3.5 hidden"></div>
+
+            <!-- حقل ملاحظات الطلب -->
+            <div id="cartNotesBox" class="hidden pt-2">
+                <label for="orderNotesInput" class="block font-cairo font-bold text-xs text-brand-espresso mb-1.5">
+                    ملاحظات الطلب (اختياري):
+                </label>
+                <textarea
+                    id="orderNotesInput"
+                    rows="2"
+                    placeholder="مثال: كتابة عبارة تهنئة، إضافة صوص جانبي، موعد الاستلام..."
+                    class="w-full p-3 rounded-2xl bg-brand-surface border border-brand-sage/30 text-brand-espresso placeholder-brand-espressoLight/60 text-xs sm:text-sm focus:outline-none focus:border-brand-roseDark transition-colors resize-none"
+                ></textarea>
+            </div>
+        </div>
+
+        <!-- تذييل السلة والمجموع الكلي وزر إتمام الطلب عبر واتساب -->
+        <div id="cartFooter" class="hidden p-5 bg-brand-surface border-t border-brand-sage/20 space-y-3.5 shadow-[0_-8px_24px_rgba(74,53,37,0.06)]">
+            <div class="flex items-center justify-between">
+                <span class="font-cairo font-bold text-base text-brand-espresso">إجمالي الطلب:</span>
+                <span id="cartTotalPrice" class="font-cairo font-extrabold text-2xl text-brand-roseDark">0.00 د.أ</span>
+            </div>
+
+            <button type="button" id="checkoutWhatsappBtn" onclick="checkoutViaWhatsApp()" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1fb859] text-white font-cairo font-bold text-base shadow-lg transition-all duration-300 active:scale-95">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>إتمام الطلب عبر واتساب</span>
+            </button>
+
+            <button type="button" onclick="closeCartDrawer()" class="w-full py-2.5 rounded-xl text-brand-espressoLight hover:text-brand-espresso font-cairo font-bold text-xs transition-colors">
+                متابعة التسوق
+            </button>
+        </div>
+    </aside>
+
+    <!-- إشعار تأكيد الإضافة إلى السلة -->
+    <div id="cartToast" role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 translate-y-8 opacity-0 pointer-events-none z-50 flex items-center gap-2.5 px-5 py-3 rounded-full bg-brand-espresso text-brand-cream border border-brand-rose shadow-xl">
+        <span class="w-6 h-6 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+        </span>
+        <span class="font-cairo font-bold text-sm">تمت الإضافة إلى السلة</span>
+    </div>
+
+    <!-- أزرار عائمة: السلة + استفسار سريع عبر واتساب -->
+    <div class="fixed bottom-5 left-5 z-40 flex flex-col items-start gap-2.5">
+        <a
+            href="https://wa.me/962781061619?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B3%D9%88%D9%8A%D8%AA%D8%B3%20%D9%8A%D8%A7%D8%B1%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="استفسار سريع عبر واتساب"
+            class="group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+        >
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span class="font-cairo font-bold text-xs">استفسار سريع</span>
+        </a>
+
+        <button
+            type="button"
+            id="floatingCartBtn"
+            onclick="openCartDrawer()"
+            aria-label="فتح سلة الطلبات"
+            class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-brand-espresso text-brand-cream border-2 border-brand-rose shadow-xl hover:bg-brand-espressoLight hover:scale-105 transition-all duration-300"
+        >
+            <div class="relative">
+                <svg class="w-6 h-6 text-brand-rose" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                <span id="floatingCartBadge" class="absolute -top-2 -right-2 min-w-[20px] h-[20px] px-1 rounded-full bg-brand-rose text-brand-espresso text-xs font-cairo font-extrabold flex items-center justify-center">0</span>
+            </div>
+            <span class="font-cairo font-bold text-sm">سلة الطلبات</span>
+        </button>
+    </div>
+
+    <!-- كود JavaScript المنظم لإدارة البيانات، التصفية، البحث، السلة، والطلب عبر واتساب -->
+    <script>
+        // =========================================================================
+        // 1. إعدادات المتجر (سهلة التعديل في أي وقت)
+        // =========================================================================
+        const SHOP_CONFIG = {
+            name: "سويتس يارا - Sweet's Yara",
+            whatsappNumber: "962781061619",
+            instagramHandle: "sweets_yara",
+            currency: "د.أ",
+            storageKey: "sweets_yara_cart_v1",
+            notesStorageKey: "sweets_yara_notes_v1"
+        };
+
+        // =========================================================================
+        // 2. مصفوفة التصنيفات (يمكن إضافة أو تعديل أي تصنيف بسهولة)
+        // =========================================================================
+        const MENU_CATEGORIES = [
+            { id: "all", label: "جميع الأصناف" },
+            { id: "كوكيز", label: "كوكيز" },
+            { id: "كيكة كوكيز", label: "كيكة كوكيز" },
+            { id: "سينابون", label: "سينابون" },
+            { id: "كيكة", label: "كيكة" },
+            { id: "تيراميسو وتشيز كيك", label: "تيراميسو وتشيز كيك" },
+            { id: "إضافات", label: "إضافات" }
+        ];
+
+        // =========================================================================
+        // 3. مصفوفة منتجات المنيو الكاملة (مطابقة لصور ومنيو سويتس يارا الرسمي)
+        // =========================================================================
+        const MENU_ITEMS = [
+            // --- قسم الكوكيز (Cookies) ---
+            {
+                id: "mini-white-cookies",
+                name: "كوكيز أبيض ميني",
+                category: "كوكيز",
+                price: 0.20,
+                shortDesc: "كوكيز فانيليا هش بحجم صغير مع قطع الشوكولاتة البيضاء.",
+                fullDesc: "كوكيز أبيض ميني مخبوز يومياً بعجينة الزبدة الفاخرة وقطع الشوكولاتة البيضاء الغنية، مثالي للضيافة السريعة أو مع فنجان القهوة.",
+                image: "images/mini_white_cookies.jpg",
+                badge: "",
+                isBestSeller: false,
+                variants: null
+            },
+            {
+                id: "mini-choc-cookies",
+                name: "كوكيز شوكولاتة ميني",
+                category: "كوكيز",
+                price: 0.20,
+                shortDesc: "كوكيز الكاكاو الغني بحجم صغير يذوب في الفم.",
+                fullDesc: "كوكيز شوكولاتة ميني غني بالكاكاو الفاخر وقطع الشوكولاتة البلجيكية، مخبوز بعناية ليجمع بين القرمشة الخفيفة والطراوة من الداخل.",
+                image: "images/mini_chocolate_cookies.jpg",
+                badge: "",
+                isBestSeller: false,
+                variants: null
+            },
+            {
+                id: "large-stuffed-white-cookies",
+                name: "كوكيز أبيض حجم كبير محشي",
+                category: "كوكيز",
+                price: 1.00,
+                shortDesc: "قطعة كوكيز كبيرة طرية محشية بالشوكولاتة الغنية الذائبة.",
+                fullDesc: "كوكيز أبيض بحجم كبير ومشبع، مخبوز بالزبدة الطبيعية ومحشو بقلب دافئ من الشوكولاتة الذائبة ومرصع بقطع الشوكولاتة البيضاء.",
+                image: "images/large_white_cookies.jpg",
+                badge: "الأكثر طلباً",
+                isBestSeller: true,
+                variants: null
+            },
+            {
+                id: "large-choc-cookies",
+                name: "كوكيز شوكولاتة حجم كبير",
+                category: "كوكيز",
+                price: 1.00,
+                shortDesc: "كوكيز الشوكولاتة الداكنة بحجم كبير لمحبي الكاكاو.",
+                fullDesc: "قطعة كبيرة من كوكيز الشوكولاتة الفاخرة المليئة برقائق الشوكولاتة الذائبة، طرية من الداخل ومقرمشة الأطراف.",
+                image: "images/large_chocolate_cookies.jpg",
+                badge: "",
+                isBestSeller: false,
+                variants: null
+            },
+
+            // --- قسم كيكة كوكيز (Cookie Cake) ---
+            {
+                id: "cookie-cake",
+                name: "كيكة كوكيز",
+                category: "كيكة كوكيز",
+                price: 2.00,
+                priceLabel: "يبدأ من 2.00 د.أ",
+                shortDesc: "كيكة كوكيز طرية ومزينة بخطوط الشوكولاتة والصوصات الغنية.",
+                fullDesc: "كيكة كوكيز مخبوزة طازجة عند الطلب بطبقة غنية من قطع الشوكولاتة ومزينة بصوص الشوكولاتة الفاخر. متوفرة بثلاثة أحجام تناسب جميع المناسبات.",
+                image: "images/large_cookie_cake.jpg",
+                badge: "الأكثر طلباً",
+                isBestSeller: true,
+                variants: [
+                    { label: "حجم صغير", price: 2.00, image: "images/mini_cookie_cake.jpg" },
+                    { label: "حجم وسط", price: 3.50, image: "images/medium_cookie_cake.jpg" },
+                    { label: "حجم كبير", price: 8.00, image: "images/large_cookie_cake.jpg" }
+                ]
+            },
+
+            // --- قسم السينابون (Cinnabon) ---
+            {
+                id: "mini-cinnabon",
+                name: "سينابون ميني",
+                category: "سينابون",
+                price: 0.20,
+                shortDesc: "لفائف القرفة الطرية بحجم ميني مع كريمة الجبنة الغنية.",
+                fullDesc: "سينابون ميني هش ودافئ محضر بعجينة قطنية مخبوزة بالقرفة الفاخرة ومغطى بصوص الجبنة الكريمي اللذيذ.",
+                image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80",
+                badge: "",
+                isBestSeller: false,
+                variants: null
+            },
+            {
+                id: "large-cinnabon",
+                name: "سينابون حجم كبير",
+                category: "سينابون",
+                price: 0.50,
+                shortDesc: "رول سينابون كلاسيكي كبير ومشبع بصوص الفانيليا والجبنة.",
+                fullDesc: "قطعة سينابون بحجم كبير طرية وغنية بنكهة القرفة الدافئة والسكر البني، مغطاة بطبقة وفيرة من الكريمة البيضاء.",
+                image: "https://images.unsplash.com/photo-1583527976767-a57cdcb60005?auto=format&fit=crop&w=700&q=80",
+                badge: "الأكثر طلباً",
+                isBestSeller: true,
+                variants: null
+            },
+
+            // --- قسم الكيكة (Chocolate Cake) ---
+            {
+                id: "chocolate-cake",
+                name: "كيكة شوكولاتة",
+                category: "كيكة",
+                price: 3.00,
+                priceLabel: "يبدأ من 3.00 د.أ",
+                shortDesc: "كيكة شوكولاتة إسفنجية رطبة مغطاة بجاناش الشوكولاتة الغني.",
+                fullDesc: "طبقات غنية من كيكة الشوكولاتة الهشة المشبعة بصوص الشوكولاتة البلجيكية الفاخرة، متوفرة بثلاثة أحجام مثالية للجلسات والاحتفالات.",
+                image: "images/large_chocolate_cake.jpg",
+                badge: "",
+                isBestSeller: false,
+                variants: [
+                    { label: "حجم صغير", price: 3.00, image: "images/mini_chocolate_cake.jpg" },
+                    { label: "حجم وسط", price: 5.00, image: "images/medium_chocolate_cake.jpg" },
+                    { label: "حجم كبير", price: 8.00, image: "images/large_chocolate_cake.jpg" }
+                ]
+            },
+
+            // --- قسم التيراميسو والتشيز كيك (Tiramisu & Cheesecake) ---
+            {
+                id: "tiramisu",
+                name: "التيراميسو (Tiramisu)",
+                category: "تيراميسو وتشيز كيك",
+                price: 1.50,
+                priceLabel: "يبدأ من 1.50 د.أ",
+                shortDesc: "طبقات البسكويت المشرب بالقهوة وكريمة الماسكربوني الفاخرة.",
+                fullDesc: "تيراميسو إيطالي أصيل محضر بطبقات متناغمة من البسكويت الغني بنكهة الإسبريسو وكريمة الجبنة الناعمة ورشة الكاكاو الفاخر. متوفر بعلبة فردية أو قالب كامل.",
+                image: "images/large_tiramisu.jpg",
+                badge: "جديد",
+                isBestSeller: false,
+                variants: [
+                    { label: "علبة صغيرة", price: 1.50, image: "images/mini_tiramisu.jpg" },
+                    { label: "قالب كبير", price: 10.00, image: "images/large_tiramisu.jpg" }
+                ]
+            },
+            {
+                id: "berry-cheesecake",
+                name: "التشيز كيك",
+                category: "تيراميسو وتشيز كيك",
+                price: 1.50,
+                priceLabel: "يبدأ من 1.50 د.أ",
+                shortDesc: "تشيز كيك كريمي فاخر بقاعدة بسكويت مقرمشة وصوص التوت.",
+                fullDesc: "تشيز كيك ناعم وغني محضر على قاعدة من البسكويت الذهبي المقرمش ومغطى بصوص التوت الأحمر والأزرق المنعش. متوفر بعلبة صغيرة أو قالب كبير.",
+                image: "images/large_cheesecake.jpg",
+                badge: "الأكثر طلباً",
+                isBestSeller: true,
+                variants: [
+                    { label: "علبة صغيرة", price: 1.50, image: "images/large_cheesecake.jpg" },
+                    { label: "قالب كبير", price: 10.00, image: "images/large_cheesecake.jpg" }
+                ]
+            },
+
+            // --- قسم الإضافات (Add-ons / Sauces) ---
+            {
+                id: "nutella-cup",
+                name: "علبة نوتيلا صغيرة",
+                category: "إضافات",
+                price: 0.25,
+                shortDesc: "صوص شوكولاتة نوتيلا الأصلي لتغميس الكوكيز والسينابون.",
+                fullDesc: "علبة جانبية من شوكولاتة النوتيلا الغنية بالبندق لإضافة لمسة مضاعفة من اللذة مع طلبك.",
+                image: "images/small_sauce_cups.jpg",
+                badge: "",
+                isBestSeller: false,
+                variants: null
+            },
+            {
+                id: "lotus-cup",
+                name: "علبة لوتس صغيرة",
+                category: "إضافات",
+                price: 0.25,
+                shortDesc: "كريمة بسكويت اللوتس المكرملة الدافئة.",
+                fullDesc: "علبة صوص اللوتس الأصلي بنكهة البسكويت المكرمل اللذيذة، مثالية مع السينابون والكوكيز.",
+                image: "images/small_sauce_cups.jpg",
+                badge: "",
+                isBestSeller: false,
+                variants: null
+            },
+            {
+                id: "pistachio-cup",
+                name: "علبة بستاشيو صغيرة",
+                category: "إضافات",
+                price: 0.25,
+                shortDesc: "كريمة الفستق الحلبي الفاخرة والناعمة.",
+                fullDesc: "علبة صوص البستاشيو الغني بنكهة الفستق الحلبي الفاخر لإضافة مذاق مميز لضيافتك.",
+                image: "images/small_sauce_cups.jpg",
+                badge: "",
+                isBestSeller: false,
+                variants: null
+            }
+        ];
+
+        // =========================================================================
+        // 4. مصفوفة عروض سويت يارا الخاصة (مطابقة لصورة العروض الرسمية)
+        // =========================================================================
+        const SPECIAL_OFFERS = [
+            {
+                id: "offer-25-mini",
+                title: "عرض الـ 25 حبة ميني + 5 حبات هدية",
+                tag: "هدية 5 حبات",
+                description: "اطلبوا 25 حبة ميني (كوكيز أو سينابون) واحصلوا على 5 حبات ميني هدية مجاناً!",
+                price: 5.00
+            },
+            {
+                id: "offer-5-stuffed-cookies",
+                title: "عرض 5 حبات كوكيز كبير محشي + هدية",
+                tag: "هدية من اختياركم",
+                description: "مع كل 5 حبات كوكيز كبير محشي، احصلوا على حبة كوكيز كبيرة هدية أو 5 حبات ميني كوكيز من اختياركم.",
+                price: 5.00
+            },
+            {
+                id: "offer-10-large-cinnabon",
+                title: "عرض 10 حبات سينابون كبير + هدية",
+                tag: "هدية سينابون أو كوكيز",
+                description: "مع كل 10 حبات سينابون كبير، اختر هديتك: حبتين سينابون كبير أو حبة كوكيز كبيرة.",
+                price: 5.00
+            },
+            {
+                id: "offer-large-cake",
+                title: "عرض كيكة كوكيز أو كيكة شوكولاتة كبيرة + هدية",
+                tag: "هدية 10 ميني كوكيز",
+                description: "اطلبوا كيكة كوكيز أو كيكة شوكولاتة كبيرة، واستمتعوا بـ 10 حبات ميني كوكيز هدية!",
+                price: 8.00
+            },
+            {
+                id: "offer-trays-dessert",
+                title: "حلا القوالب (تشيز كيك أو تيراميسو) + هدية",
+                tag: "هدية حبتين كوكيز",
+                description: "مع كل قالب تشيز كيك أو تيراميسو (من اختياركم)، احصلوا على حبتين كوكيز هدية!",
+                price: 10.00
+            },
+            {
+                id: "offer-12-medium-stuffed",
+                title: "بوكس 12 حبة كوكيز حجم متوسط محشية",
+                tag: "محشية!",
+                description: "12 حبة كوكيز حجم متوسط محشية بالشوكولاتة الغنية بسعر العرض الخاص.",
+                price: 5.00
+            },
+            {
+                id: "offer-25-mini-cinnabon",
+                title: "عرض 25 حبة سينابون ميني + 5 حبات هدية",
+                tag: "هدية 5 سينابون ميني",
+                description: "مع كل 25 حبة سينابون ميني احصلوا على 5 حبات سينابون ميني هدية!",
+                price: 5.00
+            }
+        ];
+
+        // =========================================================================
+        // 5. حالة التطبيق وسلة الطلبات (State & LocalStorage)
+        // =========================================================================
+        let activeCategory = "all";
+        let searchQuery = "";
+        let currentModalProduct = null;
+        let selectedVariant = null;
+        let modalQuantity = 1;
+        let cart = [];
+        let toastTimeout = null;
+
+        function loadCartFromStorage() {
+            try {
+                const raw = localStorage.getItem(SHOP_CONFIG.storageKey);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        cart = parsed.filter(item =>
+                            item &&
+                            typeof item.cartKey === "string" &&
+                            typeof item.name === "string" &&
+                            typeof item.unitPrice === "number" &&
+                            item.unitPrice >= 0 &&
+                            typeof item.quantity === "number" &&
+                            item.quantity > 0
+                        );
+                    }
+                }
+                const savedNotes = localStorage.getItem(SHOP_CONFIG.notesStorageKey);
+                const notesEl = document.getElementById("orderNotesInput");
+                if (savedNotes && notesEl) {
+                    notesEl.value = savedNotes;
+                }
+            } catch (e) {
+                console.warn("تعذر قراءة السلة المحفوظة:", e);
+                cart = [];
+            }
+        }
+
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem(SHOP_CONFIG.storageKey, JSON.stringify(cart));
+            } catch (e) {
+                console.warn("تعذر حفظ السلة:", e);
+            }
+        }
+
+        function saveNotesToStorage(val) {
+            try {
+                localStorage.setItem(SHOP_CONFIG.notesStorageKey, val);
+            } catch (e) {
+                console.warn("تعذر حفظ الملاحظات:", e);
+            }
+        }
+
+        // تنسيق السعر بالدينار الأردني
+        function formatPrice(amount) {
+            const num = Number(amount) || 0;
+            return `${num.toFixed(2)} ${SHOP_CONFIG.currency}`;
+        }
+
+        // دالة احتياطية للشعار الرسمي في حال عدم توفر الملف المحلي
+        function handleLogoFallback(imgElement) {
+            if (!imgElement) return;
+            imgElement.onerror = null;
+            const logoSvg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="58" fill="#F7F3E8" stroke="#7D8458" stroke-width="2"/>
+                    <circle cx="60" cy="60" r="53" fill="none" stroke="#DFA4A6" stroke-width="1.2" stroke-dasharray="3 2"/>
+                    <text x="60" y="42" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="16" fill="#C88588">Sweet's</text>
+                    <text x="60" y="80" text-anchor="middle" font-family="Tahoma, sans-serif" font-weight="bold" font-size="22" fill="#DFA4A6" stroke="#4A3525" stroke-width="0.6">يارا</text>
+                    <text x="60" y="96" text-anchor="middle" font-family="Tahoma, sans-serif" font-weight="bold" font-size="7.5" fill="#7D8458">0781061619</text>
+                </svg>
+            `;
+            imgElement.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(logoSvg.trim());
+        }
+
+        // دالة احتياطية ذكية في حال عدم تحميل الصورة الخارجية أو المحلية
+        function handleImageError(imgElement, labelText) {
+            if (!imgElement) return;
+            imgElement.onerror = null;
+            const safeText = (labelText || "Sweet's Yara").substring(0, 26);
+            const svgFallback = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+                    <rect width="600" height="450" fill="#EFE9D8"/>
+                    <circle cx="300" cy="195" r="75" fill="#F4DFDF" stroke="#DFA4A6" stroke-width="4"/>
+                    <path d="M270 195h60l-7 38h-46l-7-38z" fill="#E8D8BE" stroke="#4A3525" stroke-width="3"/>
+                    <path d="M264 195c0-18 16-28 36-28s36 10 36 28h-72z" fill="#DFA4A6" stroke="#4A3525" stroke-width="3"/>
+                    <circle cx="300" cy="160" r="8" fill="#C88588"/>
+                    <text x="300" y="315" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-weight="bold" font-size="24" fill="#4A3525">${safeText}</text>
+                    <text x="300" y="350" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#7D8458">Sweet's Yara</text>
+                </svg>
+            `;
+            imgElement.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgFallback.trim());
+        }
+
+        // =========================================================================
+        // 6. منطق السلة (إضافة، تعديل كمية، حذف، حساب المجموع، أنيميشن الطيران)
+        // =========================================================================
+        function addToCart({ id, name, variantLabel = null, unitPrice, image, quantity = 1, sourceElement = null }) {
+            const qty = Math.max(1, parseInt(quantity, 10) || 1);
+            const price = Math.max(0, Number(unitPrice) || 0);
+            const displayName = variantLabel ? `${name} (${variantLabel})` : name;
+            const cartKey = variantLabel ? `${id}__${variantLabel}` : id;
+
+            const existingIndex = cart.findIndex(item => item.cartKey === cartKey);
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += qty;
+            } else {
+                cart.push({
+                    cartKey,
+                    id,
+                    name: displayName,
+                    unitPrice: price,
+                    image: image || "",
+                    quantity: qty
+                });
+            }
+
+            saveCartToStorage();
+            updateCartUI(true);
+            showCartToast();
+
+            if (sourceElement) {
+                animateFlyToCart(sourceElement, image);
+            }
+        }
+
+        function quickAddProduct(productId, btnElement) {
+            const product = MENU_ITEMS.find(p => p.id === productId);
+            if (!product) return;
+
+            const defaultVariant = (product.variants && product.variants.length > 0) ? product.variants[0] : null;
+            const cardEl = btnElement ? btnElement.closest("article") : null;
+            const imgEl = cardEl ? cardEl.querySelector("img") : null;
+
+            addToCart({
+                id: product.id,
+                name: product.name,
+                variantLabel: defaultVariant ? defaultVariant.label : null,
+                unitPrice: defaultVariant ? defaultVariant.price : product.price,
+                image: (defaultVariant && defaultVariant.image) ? defaultVariant.image : product.image,
+                quantity: 1,
+                sourceElement: imgEl || btnElement
+            });
+        }
+
+        function quickAddOffer(offerId, btnElement) {
+            const offer = SPECIAL_OFFERS.find(o => o.id === offerId);
+            if (!offer) return;
+
+            addToCart({
+                id: offer.id,
+                name: offer.title,
+                variantLabel: null,
+                unitPrice: offer.price,
+                image: "",
+                quantity: 1,
+                sourceElement: btnElement
+            });
+        }
+
+        function updateCartItemQuantity(cartKey, delta) {
+            const index = cart.findIndex(item => item.cartKey === cartKey);
+            if (index === -1) return;
+
+            const newQty = cart[index].quantity + delta;
+            if (newQty <= 0) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].quantity = newQty;
+            }
+
+            saveCartToStorage();
+            updateCartUI(true);
+        }
+
+        function removeCartItem(cartKey) {
+            cart = cart.filter(item => item.cartKey !== cartKey);
+            saveCartToStorage();
+            updateCartUI(true);
+        }
+
+        function requestClearCart() {
+            const bar = document.getElementById("clearCartConfirmBar");
+            if (bar) bar.classList.remove("hidden");
+        }
+
+        function cancelClearCart() {
+            const bar = document.getElementById("clearCartConfirmBar");
+            if (bar) bar.classList.add("hidden");
+        }
+
+        function confirmClearCart() {
+            cart = [];
+            saveCartToStorage();
+            cancelClearCart();
+            updateCartUI(true);
+        }
+
+        function getCartTotals() {
+            let totalItems = 0;
+            let totalPrice = 0;
+            for (const item of cart) {
+                totalItems += item.quantity;
+                totalPrice += item.unitPrice * item.quantity;
+            }
+            return {
+                totalItems,
+                totalPrice: Math.round(totalPrice * 100) / 100
+            };
+        }
+
+        function animateFlyToCart(sourceEl, imageSrc) {
+            try {
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                const targetEl = document.getElementById("floatingCartBtn") || document.getElementById("headerCartBtn");
+                if (!sourceEl || !targetEl) return;
+
+                const srcRect = sourceEl.getBoundingClientRect();
+                const dstRect = targetEl.getBoundingClientRect();
+                if (srcRect.width === 0 || dstRect.width === 0) return;
+
+                const flyer = document.createElement("img");
+                flyer.src = imageSrc || "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=150&q=60";
+                flyer.className = "fly-item";
+                flyer.style.width = "52px";
+                flyer.style.height = "52px";
+                flyer.style.left = `${srcRect.left + srcRect.width / 2 - 26}px`;
+                flyer.style.top = `${srcRect.top + srcRect.height / 2 - 26}px`;
+                flyer.style.opacity = "0.95";
+                document.body.appendChild(flyer);
+
+                requestAnimationFrame(() => {
+                    flyer.style.left = `${dstRect.left + dstRect.width / 2 - 14}px`;
+                    flyer.style.top = `${dstRect.top + dstRect.height / 2 - 14}px`;
+                    flyer.style.width = "24px";
+                    flyer.style.height = "24px";
+                    flyer.style.opacity = "0.2";
+                });
+
+                setTimeout(() => {
+                    if (flyer.parentNode) flyer.parentNode.removeChild(flyer);
+                }, 720);
+            } catch (e) {
+                // تجاهل أي خطأ بصري غير مؤثر
+            }
+        }
+
+        function showCartToast() {
+            const toast = document.getElementById("cartToast");
+            if (!toast) return;
+            toast.classList.add("show");
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2200);
+        }
+
+        function triggerPopAnimation(el) {
+            if (!el) return;
+            el.classList.remove("animate-pop");
+            void el.offsetWidth;
+            el.classList.add("animate-pop");
+        }
+
+        function updateCartUI(animateCounters = false) {
+            const { totalItems, totalPrice } = getCartTotals();
+
+            const headerBadge = document.getElementById("headerCartBadge");
+            const floatingBadge = document.getElementById("floatingCartBadge");
+            const drawerSubtitle = document.getElementById("cartDrawerSubtitle");
+            const emptyView = document.getElementById("emptyCartView");
+            const itemsList = document.getElementById("cartItemsList");
+            const notesBox = document.getElementById("cartNotesBox");
+            const cartFooter = document.getElementById("cartFooter");
+            const clearBtn = document.getElementById("clearCartBtn");
+            const totalPriceEl = document.getElementById("cartTotalPrice");
+
+            if (headerBadge) {
+                headerBadge.textContent = totalItems;
+                if (animateCounters) triggerPopAnimation(headerBadge);
+            }
+            if (floatingBadge) {
+                floatingBadge.textContent = totalItems;
+                if (animateCounters) triggerPopAnimation(floatingBadge);
+            }
+            if (drawerSubtitle) {
+                drawerSubtitle.textContent = totalItems === 1 ? "صنف واحد في السلة" : `${totalItems} أصناف في السلة`;
+            }
+
+            if (cart.length === 0) {
+                if (emptyView) emptyView.classList.remove("hidden");
+                if (itemsList) itemsList.classList.add("hidden");
+                if (notesBox) notesBox.classList.add("hidden");
+                if (cartFooter) cartFooter.classList.add("hidden");
+                if (clearBtn) clearBtn.classList.add("hidden");
+                cancelClearCart();
+                return;
+            }
+
+            if (emptyView) emptyView.classList.add("hidden");
+            if (itemsList) itemsList.classList.remove("hidden");
+            if (notesBox) notesBox.classList.remove("hidden");
+            if (cartFooter) cartFooter.classList.remove("hidden");
+            if (clearBtn) clearBtn.classList.remove("hidden");
+
+            if (totalPriceEl) {
+                totalPriceEl.textContent = formatPrice(totalPrice);
+                if (animateCounters) triggerPopAnimation(totalPriceEl);
+            }
+
+            if (itemsList) {
+                itemsList.innerHTML = cart.map(item => {
+                    const subtotal = Math.round(item.unitPrice * item.quantity * 100) / 100;
+                    const safeKey = item.cartKey.replace(/'/g, "\\'");
+                    return `
+                        <div class="flex items-center gap-3 p-3 rounded-2xl bg-brand-surface border border-brand-sage/20 shadow-xs">
+                            <img
+                                src="${item.image}"
+                                alt="${item.name}"
+                                class="w-16 h-16 rounded-xl object-cover bg-brand-creamDark shrink-0 border border-brand-rose/30"
+                                onerror="handleImageError(this, '${item.name.replace(/'/g, "")}')"
+                            >
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h5 class="font-cairo font-bold text-sm text-brand-espresso leading-snug line-clamp-2">${item.name}</h5>
+                                    <button type="button" onclick="removeCartItem('${safeKey}')" aria-label="حذف الصنف" class="text-brand-espressoLight hover:text-red-600 p-1 transition-colors shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <span class="block text-xs text-brand-espressoLight mt-0.5">سعر القطعة: ${formatPrice(item.unitPrice)}</span>
+                                <div class="flex items-center justify-between mt-2.5">
+                                    <div class="inline-flex items-center gap-2 bg-brand-cream px-2 py-1 rounded-full border border-brand-sage/25">
+                                        <button type="button" onclick="updateCartItemQuantity('${safeKey}', -1)" aria-label="إنقاص الكمية" class="w-6 h-6 rounded-full bg-brand-surface text-brand-espresso hover:bg-brand-roseLight font-bold text-sm flex items-center justify-center transition-colors">−</button>
+                                        <span class="font-cairo font-extrabold text-xs text-brand-espresso min-w-[18px] text-center">${item.quantity}</span>
+                                        <button type="button" onclick="updateCartItemQuantity('${safeKey}', 1)" aria-label="زيادة الكمية" class="w-6 h-6 rounded-full bg-brand-surface text-brand-espresso hover:bg-brand-roseLight font-bold text-sm flex items-center justify-center transition-colors">+</button>
+                                    </div>
+                                    <span class="font-cairo font-extrabold text-sm text-brand-roseDark">${formatPrice(subtotal)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+
+        function openCartDrawer() {
+            const drawer = document.getElementById("cartDrawer");
+            const backdrop = document.getElementById("cartBackdrop");
+            if (!drawer || !backdrop) return;
+            backdrop.classList.add("open");
+            drawer.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeCartDrawer() {
+            const drawer = document.getElementById("cartDrawer");
+            const backdrop = document.getElementById("cartBackdrop");
+            if (!drawer || !backdrop) return;
+            drawer.classList.remove("open");
+            backdrop.classList.remove("open");
+            document.body.style.overflow = "";
+            cancelClearCart();
+        }
+
+        // =========================================================================
+        // 7. توليد رسالة الطلب الموحدة وإرسالها عبر واتساب
+        // =========================================================================
+        function formatNumberForMessage(num) {
+            const rounded = Math.round(num * 100) / 100;
+            return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+        }
+
+        function checkoutViaWhatsApp() {
+            if (!cart || cart.length === 0) return;
+
+            const { totalPrice } = getCartTotals();
+            const notesInput = document.getElementById("orderNotesInput");
+            const notesValue = notesInput ? notesInput.value.trim() : "";
+
+            const lines = ["مرحباً، أرغب بطلب الأصناف التالية:", ""];
+            let lineCounter = 1;
+
+            cart.forEach(item => {
+                const itemSubtotal = Math.round(item.unitPrice * item.quantity * 100) / 100;
+                lines.push(`${lineCounter}. ${item.name}`);
+                lineCounter++;
+                lines.push(`${lineCounter}. الكمية: ${item.quantity}`);
+                lineCounter++;
+                lines.push(`${lineCounter}. السعر الإجمالي: ${formatNumberForMessage(itemSubtotal)} د.أ`);
+                lineCounter++;
+                lines.push("");
+            });
+
+            lines.push(`إجمالي الطلب: ${formatNumberForMessage(totalPrice)} د.أ`);
+            if (notesValue) {
+                lines.push(`ملاحظات الطلب: ${notesValue}`);
+            } else {
+                lines.push("ملاحظات الطلب: لا يوجد");
+            }
+            lines.push("شكراً لكم.");
+
+            const fullMessage = lines.join("\n");
+            const encodedMessage = encodeURIComponent(fullMessage);
+            const whatsappUrl = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        }
+
+        // =========================================================================
+        // 8. توليد أزرار التصنيفات وبطاقات المنتجات والعروض
+        // =========================================================================
+        function renderCategoryFilters() {
+            const container = document.getElementById("categoryFilters");
+            if (!container) return;
+
+            container.innerHTML = MENU_CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat.id;
+                const activeClasses = isActive
+                    ? "bg-brand-espresso text-brand-cream border-brand-espresso shadow-md scale-[1.02]"
+                    : "bg-brand-surface text-brand-espresso border-brand-sage/30 hover:bg-brand-roseLight/60 hover:border-brand-rose";
+
+                return `
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="${isActive}"
+                        onclick="selectCategory('${cat.id}')"
+                        class="shrink-0 px-5 py-2.5 rounded-full border font-cairo font-bold text-sm transition-all duration-300 cursor-pointer ${activeClasses}"
+                    >
+                        ${cat.label}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function createProductCardHTML(product, index = 0) {
+            const displayPrice = product.priceLabel ? product.priceLabel : formatPrice(product.price);
+            const delayStyle = `animation-delay: ${Math.min(index * 45, 360)}ms;`;
+
+            let badgeHTML = "";
+            if (product.badge) {
+                const isNew = product.badge === "جديد";
+                const badgeColors = isNew
+                    ? "bg-brand-sage text-white"
+                    : "bg-brand-rose text-brand-espresso";
+                badgeHTML = `
+                    <span class="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full ${badgeColors} font-cairo font-bold text-xs shadow-sm">
+                        ${product.badge}
+                    </span>
+                `;
+            }
+
+            const hasVariantsHint = (product.variants && product.variants.length > 0)
+                ? `<span class="text-[11px] font-bold text-brand-sage bg-brand-sageLight/80 px-2 py-0.5 rounded-full">متوفر بعدة أحجام</span>`
+                : "";
+
+            return `
+                <article style="${delayStyle}" class="vintage-card rounded-[1.75rem] overflow-hidden flex flex-col justify-between card-animate group">
+                    <div>
+                        <div class="relative h-52 sm:h-56 overflow-hidden bg-brand-creamDark cursor-pointer" onclick="openProductModal('${product.id}')">
+                            ${badgeHTML}
+                            <img
+                                src="${product.image}"
+                                alt="${product.name}"
+                                loading="lazy"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                onerror="handleImageError(this, '${product.name}')"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-espresso/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </div>
+
+                        <div class="p-5 pb-3">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="text-xs font-bold text-brand-sage">${product.category}</span>
+                                ${hasVariantsHint}
+                            </div>
+                            <h3 onclick="openProductModal('${product.id}')" class="font-cairo font-extrabold text-lg sm:text-xl text-brand-espresso group-hover:text-brand-roseDark transition-colors cursor-pointer">
+                                ${product.name}
+                            </h3>
+                            <p class="text-brand-espressoLight text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">
+                                ${product.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-brand-sage/15 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="block text-[11px] text-brand-espressoLight">السعر</span>
+                                <span class="font-cairo font-extrabold text-lg text-brand-roseDark">${displayPrice}</span>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="openProductModal('${product.id}')"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-roseLight/80 hover:bg-brand-rose text-brand-espresso font-cairo font-bold text-xs transition-all duration-300"
+                            >
+                                <span>التفاصيل والأحجام</span>
+                            </button>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="quickAddProduct('${product.id}', this)"
+                            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-espresso hover:bg-brand-espressoLight text-brand-cream font-cairo font-bold text-sm shadow-xs transition-all duration-300 active:scale-95"
+                        >
+                            <svg class="w-4 h-4 text-brand-rose" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            <span>أضف إلى السلة</span>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderBestSellers() {
+            const container = document.getElementById("bestSellersGrid");
+            if (!container) return;
+
+            const seenIds = new Set();
+            const bestItems = MENU_ITEMS.filter(item => {
+                if (!item.isBestSeller || seenIds.has(item.id)) return false;
+                seenIds.add(item.id);
+                return true;
+            });
+            container.innerHTML = bestItems.map((item, idx) => createProductCardHTML(item, idx)).join("");
+        }
+
+        function renderMenuGrid() {
+            const grid = document.getElementById("menuGrid");
+            const emptyState = document.getElementById("emptySearchState");
+            const counter = document.getElementById("resultsCounter");
+            if (!grid || !emptyState) return;
+
+            const normalizedQuery = searchQuery.trim().toLowerCase();
+            const seenIds = new Set();
+
+            const filteredItems = MENU_ITEMS.filter(item => {
+                if (seenIds.has(item.id)) return false;
+                seenIds.add(item.id);
+
+                const matchesCategory = activeCategory === "all" || item.category === activeCategory;
+                const matchesSearch = !normalizedQuery ||
+                    item.name.toLowerCase().includes(normalizedQuery) ||
+                    item.shortDesc.toLowerCase().includes(normalizedQuery) ||
+                    item.category.toLowerCase().includes(normalizedQuery);
+
+                return matchesCategory && matchesSearch;
+            });
+
+            if (counter) {
+                if (filteredItems.length === MENU_ITEMS.length) {
+                    counter.textContent = `عرض جميع الأصناف (${filteredItems.length} صنف)`;
+                } else {
+                    counter.textContent = `تم العثور على ${filteredItems.length} صنف`;
+                }
+            }
+
+            if (filteredItems.length === 0) {
+                grid.innerHTML = "";
+                grid.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+            } else {
+                emptyState.classList.add("hidden");
+                grid.classList.remove("hidden");
+                grid.innerHTML = filteredItems.map((item, idx) => createProductCardHTML(item, idx)).join("");
+            }
+        }
+
+        function renderOffersSection() {
+            const grid = document.getElementById("offersGrid");
+            if (!grid) return;
+
+            grid.innerHTML = SPECIAL_OFFERS.map((offer, index) => {
+                const isFeatured = index === 1 || index === 4;
+                const cardRing = isFeatured ? "border-2 border-brand-rose ring-4 ring-brand-rose/15" : "border border-brand-sage/25";
+                return `
+                    <div class="vintage-card ${cardRing} rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3.5 py-1 rounded-full bg-brand-roseLight text-brand-espresso font-cairo font-bold text-xs border border-brand-rose/50">
+                                    ${offer.tag}
+                                </span>
+                                <span class="font-cairo font-extrabold text-xl text-brand-roseDark">
+                                    فقط بـ ${formatPrice(offer.price)}
+                                </span>
+                            </div>
+                            <h3 class="font-cairo font-extrabold text-lg sm:text-xl text-brand-espresso mb-2.5 leading-snug">
+                                ${offer.title}
+                            </h3>
+                            <p class="text-brand-espressoLight text-sm leading-relaxed mb-6">
+                                ${offer.description}
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="quickAddOffer('${offer.id}', this)"
+                            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-brand-espresso hover:bg-brand-espressoLight text-brand-cream font-cairo font-bold text-sm shadow-md transition-all duration-300 active:scale-95"
+                        >
+                            <svg class="w-4 h-4 text-brand-rose" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                            <span>أضف العرض إلى السلة</span>
+                        </button>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(categoryId) {
+            activeCategory = categoryId;
+            renderCategoryFilters();
+            renderMenuGrid();
+        }
+
+        function resetFilters() {
+            activeCategory = "all";
+            searchQuery = "";
+            const searchInput = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("clearSearchBtn");
+            if (searchInput) searchInput.value = "";
+            if (clearBtn) clearBtn.classList.add("hidden");
+            renderCategoryFilters();
+            renderMenuGrid();
+        }
+
+        // =========================================================================
+        // 9. إدارة نافذة تفاصيل المنتج المنبثقة (Product Details Modal)
+        // =========================================================================
+        function openProductModal(productId) {
+            const product = MENU_ITEMS.find(p => p.id === productId);
+            if (!product) return;
+
+            currentModalProduct = product;
+            selectedVariant = (product.variants && product.variants.length > 0) ? product.variants[0] : null;
+            modalQuantity = 1;
+
+            const modal = document.getElementById("productModal");
+            const backdrop = document.getElementById("modalBackdrop");
+            const dialog = document.getElementById("modalDialog");
+
+            const imgEl = document.getElementById("modalImage");
+            imgEl.src = (selectedVariant && selectedVariant.image) ? selectedVariant.image : product.image;
+            imgEl.alt = product.name;
+            imgEl.onerror = function() { handleImageError(this, product.name); };
+
+            const badgeEl = document.getElementById("modalBadge");
+            if (product.badge) {
+                badgeEl.textContent = product.badge;
+                badgeEl.classList.remove("hidden");
+            } else {
+                badgeEl.classList.add("hidden");
+            }
+
+            document.getElementById("modalCategory").textContent = product.category;
+            document.getElementById("modalTitle").textContent = product.name;
+            document.getElementById("modalDescription").textContent = product.fullDesc;
+            document.getElementById("modalQtyValue").textContent = "1";
+
+            const variantsContainer = document.getElementById("modalVariantsContainer");
+            const variantsList = document.getElementById("modalVariantsList");
+
+            if (product.variants && product.variants.length > 0) {
+                variantsContainer.classList.remove("hidden");
+                renderModalVariants();
+            } else {
+                variantsContainer.classList.add("hidden");
+                variantsList.innerHTML = "";
+            }
+
+            updateModalPriceAndButton();
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+
+            requestAnimationFrame(() => {
+                backdrop.classList.remove("opacity-0");
+                dialog.classList.remove("scale-95", "opacity-0");
+                dialog.classList.add("scale-100", "opacity-100");
+            });
+        }
+
+        function renderModalVariants() {
+            if (!currentModalProduct || !currentModalProduct.variants) return;
+            const variantsList = document.getElementById("modalVariantsList");
+
+            variantsList.innerHTML = currentModalProduct.variants.map((variant, idx) => {
+                const isSelected = selectedVariant && selectedVariant.label === variant.label;
+                const styles = isSelected
+                    ? "bg-brand-espresso text-brand-cream border-brand-espresso shadow-sm"
+                    : "bg-brand-cream text-brand-espresso border-brand-sage/30 hover:border-brand-rose";
+
+                return `
+                    <button
+                        type="button"
+                        onclick="selectModalVariant(${idx})"
+                        class="p-3 rounded-2xl border text-center transition-all duration-200 ${styles}"
+                    >
+                        <span class="block font-cairo font-bold text-sm">${variant.label}</span>
+                        <span class="block text-xs mt-0.5 ${isSelected ? 'text-brand-rose' : 'text-brand-roseDark font-bold'}">${formatPrice(variant.price)}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectModalVariant(variantIndex) {
+            if (!currentModalProduct || !currentModalProduct.variants) return;
+            selectedVariant = currentModalProduct.variants[variantIndex];
+
+            const imgEl = document.getElementById("modalImage");
+            if (imgEl) {
+                imgEl.src = (selectedVariant && selectedVariant.image) ? selectedVariant.image : currentModalProduct.image;
+            }
+
+            renderModalVariants();
+            updateModalPriceAndButton();
+        }
+
+        function updateModalPriceAndButton() {
+            if (!currentModalProduct) return;
+            const activePrice = selectedVariant ? selectedVariant.price : currentModalProduct.price;
+            document.getElementById("modalPrice").textContent = formatPrice(activePrice);
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById("productModal");
+            const backdrop = document.getElementById("modalBackdrop");
+            const dialog = document.getElementById("modalDialog");
+
+            backdrop.classList.add("opacity-0");
+            dialog.classList.remove("scale-100", "opacity-100");
+            dialog.classList.add("scale-95", "opacity-0");
+
+            setTimeout(() => {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+                document.body.style.overflow = "";
+                currentModalProduct = null;
+                selectedVariant = null;
+                modalQuantity = 1;
+            }, 260);
+        }
+
+        // =========================================================================
+        // 10. تهيئة الصفحة والأحداث التفاعلية عند التحميل
+        // =========================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            const yearEl = document.getElementById("currentYear");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            loadCartFromStorage();
+            updateCartUI(false);
+
+            renderCategoryFilters();
+            renderBestSellers();
+            renderMenuGrid();
+            renderOffersSection();
+
+            // البحث الفوري
+            const searchInput = document.getElementById("searchInput");
+            const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+            if (searchInput && clearSearchBtn) {
+                searchInput.addEventListener("input", (e) => {
+                    searchQuery = e.target.value;
+                    if (searchQuery.trim().length > 0) {
+                        clearSearchBtn.classList.remove("hidden");
+                    } else {
+                        clearSearchBtn.classList.add("hidden");
+                    }
+                    renderMenuGrid();
+                });
+
+                clearSearchBtn.addEventListener("click", () => {
+                    searchQuery = "";
+                    searchInput.value = "";
+                    clearSearchBtn.classList.add("hidden");
+                    searchInput.focus();
+                    renderMenuGrid();
+                });
+            }
+
+            // حفظ ملاحظات الطلب تلقائياً عند الكتابة
+            const notesInput = document.getElementById("orderNotesInput");
+            if (notesInput) {
+                notesInput.addEventListener("input", (e) => {
+                    saveNotesToStorage(e.target.value);
+                });
+            }
+
+            // أزرار الكمية والإضافة داخل نافذة تفاصيل المنتج
+            const modalQtyMinus = document.getElementById("modalQtyMinus");
+            const modalQtyPlus = document.getElementById("modalQtyPlus");
+            const modalQtyValue = document.getElementById("modalQtyValue");
+            const modalAddToCartBtn = document.getElementById("modalAddToCartBtn");
+
+            if (modalQtyMinus && modalQtyValue) {
+                modalQtyMinus.addEventListener("click", () => {
+                    if (modalQuantity > 1) {
+                        modalQuantity--;
+                        modalQtyValue.textContent = modalQuantity;
+                    }
+                });
+            }
+
+            if (modalQtyPlus && modalQtyValue) {
+                modalQtyPlus.addEventListener("click", () => {
+                    modalQuantity++;
+                    modalQtyValue.textContent = modalQuantity;
+                });
+            }
+
+            if (modalAddToCartBtn) {
+                modalAddToCartBtn.addEventListener("click", () => {
+                    if (!currentModalProduct) return;
+                    const activePrice = selectedVariant ? selectedVariant.price : currentModalProduct.price;
+                    const variantLabel = selectedVariant ? selectedVariant.label : null;
+                    const activeImage = (selectedVariant && selectedVariant.image) ? selectedVariant.image : currentModalProduct.image;
+                    const modalImgEl = document.getElementById("modalImage");
+
+                    addToCart({
+                        id: currentModalProduct.id,
+                        name: currentModalProduct.name,
+                        variantLabel,
+                        unitPrice: activePrice,
+                        image: activeImage,
+                        quantity: modalQuantity,
+                        sourceElement: modalImgEl
+                    });
+
+                    closeProductModal();
+                });
+            }
+
+            // قائمة الجوال
+            const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+            const mobileMenu = document.getElementById("mobileMenu");
+            const iconOpen = document.getElementById("menuIconOpen");
+            const iconClose = document.getElementById("menuIconClose");
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener("click", () => {
+                    const isHidden = mobileMenu.classList.contains("hidden");
+                    mobileMenu.classList.toggle("hidden");
+                    iconOpen.classList.toggle("hidden", isHidden);
+                    iconClose.classList.toggle("hidden", !isHidden);
+                    mobileMenuBtn.setAttribute("aria-expanded", String(isHidden));
+                });
+
+                document.querySelectorAll(".mobile-nav-link").forEach(link => {
+                    link.addEventListener("click", () => {
+                        mobileMenu.classList.add("hidden");
+                        iconOpen.classList.remove("hidden");
+                        iconClose.classList.add("hidden");
+                        mobileMenuBtn.setAttribute("aria-expanded", "false");
+                    });
+                });
+            }
+
+            // إغلاق النافذة المنبثقة عند الضغط خارجها أو زر Escape
+            const closeModalBtn = document.getElementById("closeModalBtn");
+            const modalBackdrop = document.getElementById("modalBackdrop");
+            if (closeModalBtn) closeModalBtn.addEventListener("click", closeProductModal);
+            if (modalBackdrop) modalBackdrop.addEventListener("click", closeProductModal);
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    if (currentModalProduct) closeProductModal();
+                    const drawer = document.getElementById("cartDrawer");
+                    if (drawer && drawer.classList.contains("open")) closeCartDrawer();
+                }
+            });
+
+            // تأثير ظل الهيدر عند التمرير
+            const mainHeader = document.getElementById("mainHeader");
+            window.addEventListener("scroll", () => {
+                if (!mainHeader) return;
+                if (window.scrollY > 20) {
+                    mainHeader.classList.add("shadow-md");
+                } else {
+                    mainHeader.classList.remove("shadow-md");
+                }
+            }, { passive: true });
+
+            // مراقب ظهور الأقسام عند التمرير (IntersectionObserver)
+            const revealElements = document.querySelectorAll(".reveal");
+            if ("IntersectionObserver" in window) {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("active");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                revealElements.forEach(el => revealObserver.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add("active"));
+            }
+        });
+
+        // إخفاء شاشة التحميل بسلاسة بعد اكتمال تحميل الصفحة
+        window.addEventListener("load", () => {
+            const loader = document.getElementById("pageLoader");
+            if (loader) {
+                setTimeout(() => {
+                    loader.classList.add("hidden-loader");
+                }, 300);
+            }
+        });
+    </script>
+</body>
+</html>
